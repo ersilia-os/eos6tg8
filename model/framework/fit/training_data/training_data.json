@@ -1,0 +1,42 @@
+{
+  "eos_id": "eos6tg8",
+  "slug": "natural-product-fingerprint",
+  "task": "Representation",
+  "subtask": "Featurization",
+  "status": "extracted",
+  "caveat": "The fingerprint is the hidden layer of a network trained to tell COCONUT natural products from ZINC compounds picked as decoys. Only fold 0 of the five released folds is served, so the stored file has more rows than the model was trained on.",
+  "licence_note": "One file, two origins: COCONUT natural products (CC0) and ZINC in-stock decoys (no licence found). The Münster deposit is labelled CC-BY-4.0, but the October record lets the origins govern. Licence values are copied from the October record and are under review.",
+  "label_origin": "membership",
+  "negatives": "borrowed",
+  "training_subset": "superset",
+  "n_trained": 484280,
+  "data_match": "exact",
+  "libraries": [
+    {
+      "name": "coconut-vs-zinc-decoys",
+      "status": "stored",
+      "dataset_role": "supervised-pretraining",
+      "dataset": "COCONUT natural products (positive class) in the NP-vs-synthetic training set (COCONUT online, release not stated); ZINC 'in-stock' synthetic decoys (negative class), nearest neighbours of COCONUT NPs with NPL<0 (ZINC15 in-stock (~2020))",
+      "file": "data/is_np.csv",
+      "n_rows": 605351,
+      "n_positives": 394939,
+      "label_type": "binary",
+      "label_rule": "1 = COCONUT natural product, 0 = ZINC in-stock synthetic decoy (nearest neighbour of a COCONUT natural product with NPL < 0)",
+      "n_unparseable_smiles": 2,
+      "source": "https://datastore.uni-muenster.de/api/records/k0ha4-b0245/files/data.zip/content",
+      "dataset_url": "https://datastore.uni-muenster.de/doi/10.17879/50059658640",
+      "data_license": "CC0-1.0 AND NOASSERTION",
+      "data_license_source": "https://coconut.naturalproducts.net/about ; ZINC decoys: no terms established",
+      "data_license_basis": "database-terms",
+      "reason": "NP_AUX model (npl_nonorm_64, 5 CV folds shipped) trained to separate NPs from synthetic decoys. The 64 values of the hidden layer are the fingerprint; the 65th output is the natural product score. Small enough to materialise. The deposit is CC-BY-4.0 (DataCite); the NP origin is CC0.",
+      "evidence": "PMC8445839 ('394,939 natural products obtained from the Coconut database and 210,412 synthetic compounds from the Zinc database'); kochgroup/neural_npfp README (data link, coconut_synthetic.csv); DataCite 10.17879/50059658640 (cc-by-4.0); ersilia-os/eos6tg8 tree; PMC8445839 section 2.1.1; DataCite 10.17879/50059658640; ersilia-os/eos6tg8 get_fp.py loads only aux_cv0.pt; aux_cv0.pt is the same file as in eos9yui, whose fold was reproduced from the authors' experiment.py (shuffle with seed 42, five chunks)",
+      "confidence": "high",
+      "note": "394,939 COCONUT natural products and 210,412 ZINC decoys, restricted to the 605,351 rows in data/to_keep_molecules.pkl used to train the npl_nonorm_64 auxiliary models; NPL was an auxiliary regression target. The model serves fold 0 of a five-fold cross-validation, so it was trained on 484,280 of these rows; the other 121,071 were its validation set."
+    }
+  ],
+  "migration": {
+    "from": "October 2026 collection record (README and tables)",
+    "collected": "October 2026",
+    "converted": "2026-12-23"
+  }
+}
